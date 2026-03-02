@@ -1,0 +1,63 @@
+{
+  "title": "20\u00d720",
+  "subtitle": "Future Planning \u2014 Binwant",
+  "tagline": "things to achieve, do, and experience before I turn 20",
+  "footer": "Choice: Future Planning \u2014 Binwant \u00b7 04",
+  "categories": [
+    {
+      "name": "Adventure / Travel",
+      "key": "adventure",
+      "icon": "\ud83c\udf0d",
+      "goals": [
+        "Visit another country, perhaps in Europe",
+        "Do a road trip with friends",
+        "See the northern lights in person"
+      ]
+    },
+    {
+      "name": "Personal / Growth",
+      "key": "personal",
+      "icon": "\ud83c\udf31",
+      "goals": [
+        "Spend more time with my family, enjoying the precious time I have",
+        "Bring social media & entertainment use to under 2 hours a day",
+        "Get my full Class 5 driver's licence",
+        "Build a coding project that can earn money or be genuinely useful in my daily life",
+        "Get my own car (perhaps with a little help from parents)",
+        "Build a solid early morning routine with real discipline",
+        "Be able to solve coding problems of CCC S2-S3 difficulty"
+      ]
+    },
+    {
+      "name": "Fitness",
+      "key": "fitness",
+      "icon": "\ud83d\udcaa",
+      "goals": [
+        "Run a 5K",
+        "Bench press 205 lbs",
+        "Do 10 pull-ups and 30 push-ups"
+      ]
+    },
+    {
+      "name": "Career / Academic",
+      "key": "career",
+      "icon": "\ud83d\udcbc",
+      "goals": [
+        "Get my first job and earn my first paycheque",
+        "Build a resume-worthy project",
+        "Land a co-op at top tech from a good university (UBC?!)"
+      ]
+    },
+    {
+      "name": "Fun / Bucket List",
+      "key": "fun",
+      "icon": "\ud83c\udfaf",
+      "goals": [
+        "Travel for a Keertan Samagam",
+        "Watch every movie in a franchise",
+        "Go skydiving (jury\u2019s still out on this one)",
+        "Go to a drive-in movie"
+      ]
+    }
+  ]
+}
