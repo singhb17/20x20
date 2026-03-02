@@ -308,10 +308,10 @@
 
         .card-text {
             position: relative;
-            font-size: 1.25rem;
+            font-size: 1.25em;
             line-height: 1.65;
             color: var(--text);
-            font-weight: 400;
+            font-weight: 450;
         }
 
         /* ============ COUNTER SECTION ============ */
@@ -367,6 +367,96 @@
 
         footer span {
             opacity: 0.5;
+        }
+
+        /* ============ CUSTOM CURSOR ============ */
+        @media (hover: hover) and (pointer: fine) {
+            * { cursor: none; }
+        }
+
+        .cursor-dot,
+        .cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            opacity: 0;
+        }
+
+        .cursor-dot {
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            transform: translate(-50%, -50%);
+            transition: width 0.25s ease, height 0.25s ease, background 0.25s ease, opacity 0.3s;
+        }
+
+        .cursor-ring {
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease,
+                        border-color 0.3s ease, box-shadow 0.3s ease,
+                        background 0.3s ease, opacity 0.3s;
+        }
+
+        /* Card hover state */
+        .cursor-ring.on-card {
+            width: 54px;
+            height: 54px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .cursor-dot.on-card {
+            width: 4px;
+            height: 4px;
+        }
+
+        /* Hero title hover state */
+        .cursor-ring.on-title {
+            width: 80px;
+            height: 80px;
+            border-color: #a855f7;
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.35), inset 0 0 25px rgba(168, 85, 247, 0.08);
+            background: rgba(168, 85, 247, 0.04);
+        }
+
+        .cursor-dot.on-title {
+            width: 10px;
+            height: 10px;
+            background: #a855f7;
+            box-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
+        }
+
+        /* Category header hover state */
+        .cursor-ring.on-category {
+            width: 44px;
+            height: 44px;
+        }
+
+        .cursor-dot.on-category {
+            width: 5px;
+            height: 5px;
+        }
+
+        /* Click state */
+        .cursor-ring.clicking {
+            width: 28px !important;
+            height: 28px !important;
+            border-width: 2.5px;
+        }
+
+        .cursor-dot.clicking {
+            width: 3px !important;
+            height: 3px !important;
+        }
+
+        /* Hide on touch devices */
+        @media (hover: none), (pointer: coarse) {
+            .cursor-dot, .cursor-ring { display: none !important; }
         }
 
         /* ============ KEYFRAMES ============ */
@@ -457,6 +547,104 @@
 
 <script>
 (function () {
+    /* ============ CUSTOM CURSOR ============ */
+    const isTouchDevice = window.matchMedia('(hover: none)').matches || window.matchMedia('(pointer: coarse)').matches;
+
+    if (!isTouchDevice) {
+        const dot = document.createElement('div');
+        const ring = document.createElement('div');
+        dot.className = 'cursor-dot';
+        ring.className = 'cursor-ring';
+        document.body.appendChild(dot);
+        document.body.appendChild(ring);
+
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        let cursorVisible = false;
+
+        const accentColors = {
+            adventure: '#ff6b35',
+            personal: '#00c896',
+            fitness: '#ff3366',
+            career: '#4d9fff',
+            fun: '#a855f7'
+        };
+
+        document.addEventListener('mousemove', e => {
+            mx = e.clientX;
+            my = e.clientY;
+            dot.style.left = mx + 'px';
+            dot.style.top = my + 'px';
+
+            if (!cursorVisible) {
+                cursorVisible = true;
+                rx = mx;
+                ry = my;
+                dot.style.opacity = '1';
+                ring.style.opacity = '1';
+            }
+
+            // Detect what we're hovering
+            const target = e.target;
+            const card = target.closest('.card');
+            const heroTitle = target.closest('#heroTitle');
+            const catHeader = target.closest('.category-header');
+            const section = target.closest('[data-category]');
+            const accent = section ? accentColors[section.dataset.category] || '#fff' : null;
+
+            // Reset classes
+            dot.className = 'cursor-dot';
+            ring.className = 'cursor-ring';
+            ring.style.borderColor = '';
+            ring.style.boxShadow = '';
+            dot.style.background = '';
+            dot.style.boxShadow = '';
+
+            if (card) {
+                dot.classList.add('on-card');
+                ring.classList.add('on-card');
+                if (accent) {
+                    ring.style.borderColor = accent;
+                    ring.style.boxShadow = `0 0 20px ${accent}30`;
+                }
+            } else if (heroTitle) {
+                dot.classList.add('on-title');
+                ring.classList.add('on-title');
+            } else if (catHeader) {
+                dot.classList.add('on-category');
+                ring.classList.add('on-category');
+                if (accent) {
+                    ring.style.borderColor = accent;
+                    dot.style.background = accent;
+                    dot.style.boxShadow = `0 0 8px ${accent}80`;
+                }
+            }
+        });
+
+        document.addEventListener('mouseleave', () => {
+            cursorVisible = false;
+            dot.style.opacity = '0';
+            ring.style.opacity = '0';
+        });
+
+        document.addEventListener('mousedown', () => {
+            dot.classList.add('clicking');
+            ring.classList.add('clicking');
+        });
+        document.addEventListener('mouseup', () => {
+            dot.classList.remove('clicking');
+            ring.classList.remove('clicking');
+        });
+
+        // Ring trails with lerp
+        (function animateRing() {
+            rx += (mx - rx) * 0.12;
+            ry += (my - ry) * 0.12;
+            ring.style.left = rx + 'px';
+            ring.style.top = ry + 'px';
+            requestAnimationFrame(animateRing);
+        })();
+    }
+
     /* ============ PARTICLE CANVAS ============ */
     const canvas = document.getElementById('particles');
     const ctx = canvas.getContext('2d');
